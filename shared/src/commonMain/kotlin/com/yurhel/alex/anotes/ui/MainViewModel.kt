@@ -282,6 +282,8 @@ class MainViewModel(
 
             viewModelScope.launch {
                 settings.setIsNotesEdited(true)
+                // It is required because in Draw
+                // when a note is deleted, the main 'saveNote' is not called
                 initNotesScreen()
                 after()
             }
